@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Minyar — AI / LLM / NLP Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        ::selection { background: rgba(249,115,22,0.3); color: #fed7aa; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+        .glow-text { text-shadow: 0 0 30px rgba(249,115,22,0.4); }
+        .glow-line { box-shadow: 0 0 20px rgba(249,115,22,0.3); }
+
+        @keyframes pulse-ring {
+            0%,100% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0; }
+        }
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-pulse-ring { animation: pulse-ring 3s ease-in-out infinite; }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16,1,0.3,1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+        .reveal-delay-6 { transition-delay: 0.6s; }
+
+        .skill-bar { position: relative; overflow: hidden; }
+        .skill-bar::after {
+            content: ''; position: absolute; top: 0; left: 0;
+            height: 100%; width: 0;
+            background: linear-gradient(90deg, rgba(249,115,22,0.3), rgba(249,115,22,0.1));
+            transition: width 1.2s cubic-bezier(0.16,1,0.3,1); border-radius: inherit;
+        }
+        .skill-bar.filled::after { width: 100%; }
+
+        .project-card:hover .project-image { transform: scale(1.08); opacity: 0.4; }
+        .project-card:hover .project-title-wrap { transform: translateY(-8px); }
+        .project-card:hover .project-desc { opacity: 1; transform: translateY(0); }
+        .project-card:hover .project-tags { opacity: 1; transform: translateY(0); }
+        .project-card:hover .project-links { opacity: 1; transform: translateY(0); }
+
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -2px; left: 0;
+            width: 0; height: 2px; background: #f97316; transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        .cert-card:hover { border-color: rgba(249,115,22,0.5); transform: translateY(-4px); }
+    </style>
+</head>
+<body class="bg-[#09090b] text-[#f4f4f5] font-sans antialiased">
+
+    <!-- ========== NAV ========== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 h-16 flex items-center transition-all duration-300"
+         style="background: rgba(9,9,11,0.8); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.05);">
+        <div class="max-w-7xl mx-auto w-full px-6 flex items-center justify-center">
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#hero" class="nav-link text-sm text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors duration-150">Home</a>
+                <a href="#about" class="nav-link text-sm text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors duration-150">About</a>
+                <a href="#skills" class="nav-link text-sm text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors duration-150">Skills</a>
+                <a href="#projects" class="nav-link text-sm text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors duration-150">Projects</a>
+                <a href="#certifications" class="nav-link text-sm text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors duration-150">Certifications</a>
+                <a href="#contact" class="nav-link text-sm text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors duration-150">Contact</a>
+            </div>
+            <button id="mobile-toggle" class="md:hidden text-[#a1a1aa] hover:text-[#f4f4f5] transition-colors">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 hidden" style="background: rgba(9,9,11,0.95); backdrop-filter: blur(20px);">
+        <div class="flex flex-col items-center justify-center h-full gap-8">
+            <a href="#hero" class="text-2xl text-[#f4f4f5] font-medium mobile-link">Home</a>
+            <a href="#about" class="text-2xl text-[#f4f4f5] font-medium mobile-link">About</a>
+            <a href="#skills" class="text-2xl text-[#f4f4f5] font-medium mobile-link">Skills</a>
+            <a href="#projects" class="text-2xl text-[#f4f4f5] font-medium mobile-link">Projects</a>
+            <a href="#certifications" class="text-2xl text-[#f4f4f5] font-medium mobile-link">Certifications</a>
+            <a href="#contact" class="text-2xl text-[#f4f4f5] font-medium mobile-link">Contact</a>
+            <button id="mobile-close" class="mt-8 text-[#a1a1aa] hover:text-orange-500 transition-colors">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========== HERO ========== -->
+    <section id="hero" class="min-h-screen flex items-center relative overflow-hidden pt-16">
+        <div class="absolute inset-0">
+            <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full animate-pulse-ring"
+                 style="background: radial-gradient(circle, rgba(249,115,22,0.08), transparent 70%);"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full animate-pulse-ring"
+                 style="background: radial-gradient(circle, rgba(249,115,22,0.05), transparent 70%); animation-delay: 1.5s;"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto w-full px-6 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-orange-500/20 bg-orange-500/5 mb-8"
+                     style="animation: fade-in-up 0.6s ease-out both; animation-delay: 0.2s;">
+                    <div class="w-2 h-2 bg-orange-500 rounded-full animate-pulse"></div>
+                    <span class="text-xs font-medium text-orange-400 tracking-wide uppercase">Available for opportunities</span>
+                </div>
+
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-4 glow-text"
+                    style="animation: fade-in-up 0.8s ease-out both; animation-delay: 0.4s;">
+                    Mohamed<br><span class="text-orange-500">Minyar</span>
+                </h1>
+
+                <p class="text-xl md:text-2xl text-[#a1a1aa] font-light mb-6"
+                   style="animation: fade-in-up 0.8s ease-out both; animation-delay: 0.6s;">
+                    AI / LLM / NLP Engineer
+                </p>
+
+                <p class="text-base text-[#71717a] leading-relaxed max-w-xl mb-10"
+                   style="animation: fade-in-up 0.8s ease-out both; animation-delay: 0.8s;">
+                    Building production-ready LLM applications, designing hybrid retrieval pipelines, and deploying scalable AI solutions that turn unstructured data into actionable insights.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4"
+                     style="animation: fade-in-up 0.8s ease-out both; animation-delay: 1s;">
+                    <a href="#projects"
+                       class="inline-flex items-center gap-2 px-6 py-3 bg-[#f4f4f5] text-[#09090b] font-medium text-sm rounded-xl hover:bg-white transition-all duration-150 shadow-lg shadow-white/5">
+                        <i data-lucide="folder-open" class="w-4 h-4"></i> View Projects
+                    </a>
+                    <a href="#contact"
+                       class="inline-flex items-center gap-2 px-6 py-3 border border-[#27272a] text-[#f4f4f5] font-medium text-sm rounded-xl hover:border-orange-500/50 hover:bg-orange-500/5 transition-all duration-150">
+                        <i data-lucide="mail" class="w-4 h-4"></i> Get in Touch
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap gap-8 mt-14 pt-8 border-t border-[#27272a]/50"
+                     style="animation: fade-in-up 0.8s ease-out both; animation-delay: 1.2s;">
+                    <div>
+                        <div class="text-2xl font-bold text-[#f4f4f5]">4+</div>
+                        <div class="text-xs text-[#71717a] mt-1">AI Projects</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-[#f4f4f5]">6</div>
+                        <div class="text-xs text-[#71717a] mt-1">Certifications</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-[#f4f4f5]">400+</div>
+                        <div class="text-xs text-[#71717a] mt-1">Training Hours</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-orange-500">LLMs</div>
+                        <div class="text-xs text-[#71717a] mt-1">Specialization</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-[2px] bg-orange-500 glow-line"></div>
+                    <span class="text-xs font-medium text-orange-400 uppercase tracking-widest">About Me</span>
+                </div>
+                <h2 class="text-3xl font-semibold tracking-tight mb-12">Who I Am</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal reveal-delay-1">
+                    <div class="relative">
+                        <div class="aspect-[4/5] rounded-2xl overflow-hidden border border-[#27272a]"
+                             style="background: linear-gradient(135deg, #18181b, #27272a);">
+                            <img src="5947528913615523209.jpg" alt="Mohamed Minyar"
+                                 class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-500">
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 bg-[#18181b] border border-orange-500/30 rounded-xl px-4 py-3 shadow-xl shadow-black/40">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="graduation-cap" class="w-4 h-4 text-orange-500"></i>
+                                <div>
+                                    <div class="text-sm font-semibold text-[#f4f4f5]">Very Good</div>
+                                    <div class="text-xs text-[#71717a]">B.Sc. CS — AI</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal reveal-delay-2">
+                    <p class="text-lg text-[#a1a1aa] leading-relaxed mb-6">
+                        I'm an <span class="text-[#f4f4f5] font-medium">AI Engineer</span> specializing in
+                        <span class="text-orange-400">Large Language Models</span>,
+                        Retrieval-Augmented Generation, Natural Language Processing, and Agentic AI systems.
+                    </p>
+                    <p class="text-base text-[#71717a] leading-relaxed mb-8">
+                        Skilled in building production-ready LLM applications with LangChain and LangGraph, designing hybrid retrieval pipelines, and deploying scalable FastAPI services. Focused on delivering accurate, hallucination-resistant AI solutions that turn unstructured data into actionable business insights.
+                    </p>
+
+                    <div class="p-5 rounded-xl bg-[#18181b]/50 border border-[#27272a] mb-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="school" class="w-5 h-5 text-orange-500"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-[#f4f4f5]">Arab Open University</div>
+                                <div class="text-xs text-[#a1a1aa] mt-1">B.Sc. Computer Science — Artificial Intelligence | Graduated 2026</div>
+                                <div class="text-xs text-[#71717a] mt-2">Relevant: ML, Deep Learning, NLP, AI, Data Structures & Algorithms</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 text-sm text-[#71717a]">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-orange-500/60"></i> <span>Giza, Egypt</span>
+                        <span class="text-[#27272a]">•</span>
+                        <i data-lucide="briefcase" class="w-4 h-4 text-orange-500/60"></i> <span>Open to remote & on-site roles</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section id="skills" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-[2px] bg-orange-500 glow-line"></div>
+                    <span class="text-xs font-medium text-orange-400 uppercase tracking-widest">Technical Skills</span>
+                </div>
+                <h2 class="text-3xl font-semibold tracking-tight mb-6">Core Competencies</h2>
+                <p class="text-base text-[#71717a] max-w-2xl mb-12">
+                    Focused on the full LLM application lifecycle — from orchestration and retrieval to deployment and production monitoring.
+                </p>
+            </div>
+
+            <div class="reveal reveal-delay-1 flex flex-wrap gap-2 mb-12">
+                <span class="px-3 py-1.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-xs font-medium text-orange-400">LLMs</span>
+                <span class="px-3 py-1.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-xs font-medium text-orange-400">RAG</span>
+                <span class="px-3 py-1.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-xs font-medium text-orange-400">LangChain</span>
+                <span class="px-3 py-1.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-xs font-medium text-orange-400">LangGraph</span>
+                <span class="px-3 py-1.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-xs font-medium text-orange-400">CrewAI</span>
+                <span class="px-3 py-1.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-xs font-medium text-orange-400">Agentic AI</span>
+                <span class="px-3 py-1.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-xs font-medium text-orange-400">NLP</span>
+                <span class="px-3 py-1.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-xs font-medium text-orange-400">Prompt Engineering</span>
+                <span class="px-3 py-1.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-xs font-medium text-orange-400">Semantic Search</span>
+                <span class="px-3 py-1.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-xs font-medium text-orange-400">Vector Databases</span>
+                <span class="px-3 py-1.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-xs font-medium text-orange-400">Hybrid Retrieval</span>
+                <span class="px-3 py-1.5 rounded-lg bg-orange-500/10 border border-orange-500/20 text-xs font-medium text-orange-400">Document Intelligence</span>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="reveal reveal-delay-1 p-6 rounded-xl bg-[#18181b]/50 border border-[#27272a] hover:border-orange-500/30 transition-all duration-300 group">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center group-hover:bg-orange-500/20 transition-colors">
+                            <i data-lucide="code-2" class="w-5 h-5 text-orange-500"></i>
+                        </div>
+                        <h3 class="text-sm font-semibold text-[#f4f4f5]">Programming</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="skill-bar flex items-center justify-between px-3 py-2 rounded-lg bg-[#09090b]/50 border border-[#27272a]/50">
+                            <span class="text-xs text-[#a1a1aa]">Python</span>
+                            <div class="flex gap-1"><div class="w-2 h-2 rounded-full bg-orange-500"></div><div class="w-2 h-2 rounded-full bg-orange-500"></div><div class="w-2 h-2 rounded-full bg-orange-500"></div><div class="w-2 h-2 rounded-full bg-orange-500"></div><div class="w-2 h-2 rounded-full bg-orange-500"></div></div>
+                        </div>
+                        <div class="skill-bar flex items-center justify-between px-3 py-2 rounded-lg bg-[#09090b]/50 border border-[#27272a]/50">
+                            <span class="text-xs text-[#a1a1aa]">SQL</span>
+                            <div class="flex gap-1"><div class="w-2 h-2 rounded-full bg-orange-500"></div><div class="w-2 h-2 rounded-full bg-orange-500"></div><div class="w-2 h-2 rounded-full bg-orange-500"></div><div class="w-2 h-2 rounded-full bg-[#27272a]"></div><div class="w-2 h-2 rounded-full bg-[#27272a]"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal reveal-delay-2 p-6 rounded-xl bg-[#18181b]/50 border border-[#27272a] hover:border-orange-500/30 transition-all duration-300 group">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center group-hover:bg-orange-500/20 transition-colors">
+                            <i data-lucide="brain" class="w-5 h-5 text-orange-500"></i>
+                        </div>
+                        <h3 class="text-sm font-semibold text-[#f4f4f5]">LLMs & Generative AI</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2 py-1 rounded-md bg-[#09090b]/80 text-xs text-[#a1a1aa]">OpenAI API</span>
+                        <span class="px-2 py-1 rounded-md bg-[#09090b]/80 text-xs text-[#a1a1aa]">Hugging Face</span>
+                        <span class="px-2 py-1 rounded-md bg-[#09090b]/80 text-xs text-[#a1a1aa]">Groq API</span>
+                        <span class="px-2 py-1 rounded-md bg-[#09090b]/80 text-xs text-[#a1a1aa]">Ollama</span>
+                    </div>
+                </div>
+
+                <div class="reveal reveal-delay-3 p-6 rounded-xl bg-[#18181b]/50 border border-[#27272a] hover:border-orange-500/30 transition-all duration-300 group">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center group-hover:bg-orange-500/20 transition-colors">
+                            <i data-lucide="network" class="w-5 h-5 text-orange-500"></i>
+                        </div>
+                        <h3 class="text-sm font-semibold text-[#f4f4f5]">LLM Orchestration</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-md bg-orange-500/10 border border-orange-500/20 text-xs font-medium text-orange-400">LangChain</span>
+                        <span class="px-2.5 py-1 rounded-md bg-orange-500/10 border border-orange-500/20 text-xs font-medium text-orange-400">LangGraph</span>
+                        <span class="px-2.5 py-1 rounded-md bg-orange-500/10 border border-orange-500/20 text-xs font-medium text-orange-400">CrewAI</span>
+                    </div>
+                </div>
+
+                <div class="reveal reveal-delay-1 p-6 rounded-xl bg-[#18181b]/50 border border-[#27272a] hover:border-orange-500/30 transition-all duration-300 group">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center group-hover:bg-orange-500/20 transition-colors">
+                            <i data-lucide="search" class="w-5 h-5 text-orange-500"></i>
+                        </div>
+                        <h3 class="text-sm font-semibold text-[#f4f4f5]">RAG & Retrieval</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2 py-1 rounded-md bg-[#09090b]/80 text-xs text-[#a1a1aa]">FAISS</span>
+                        <span class="px-2 py-1 rounded-md bg-[#09090b]/80 text-xs text-[#a1a1aa]">ChromaDB</span>
+                        <span class="px-2 py-1 rounded-md bg-[#09090b]/80 text-xs text-[#a1a1aa]">CAG</span>
+                        <span class="px-2 py-1 rounded-md bg-[#09090b]/80 text-xs text-[#a1a1aa]">Hybrid Rag</span>
+                        <span class="px-2 py-1 rounded-md bg-[#09090b]/80 text-xs text-[#a1a1aa]">Embeddings</span>
+                        <span class="px-2 py-1 rounded-md bg-[#09090b]/80 text-xs text-[#a1a1aa]">Semantic Search</span>
+                    </div>
+                </div>
+
+                <div class="reveal reveal-delay-2 p-6 rounded-xl bg-[#18181b]/50 border border-[#27272a] hover:border-orange-500/30 transition-all duration-300 group">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center group-hover:bg-orange-500/20 transition-colors">
+                            <i data-lucide="cpu" class="w-5 h-5 text-orange-500"></i>
+                        </div>
+                        <h3 class="text-sm font-semibold text-[#f4f4f5]">Machine Learning</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2 py-1 rounded-md bg-[#09090b]/80 text-xs text-[#a1a1aa]">PyTorch</span>
+                        <span class="px-2 py-1 rounded-md bg-[#09090b]/80 text-xs text-[#a1a1aa]">TensorFlow</span>
+                        <span class="px-2 py-1 rounded-md bg-[#09090b]/80 text-xs text-[#a1a1aa]">Scikit-learn</span>
+                    </div>
+                </div>
+
+                <div class="reveal reveal-delay-3 p-6 rounded-xl bg-[#18181b]/50 border border-[#27272a] hover:border-orange-500/30 transition-all duration-300 group">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center group-hover:bg-orange-500/20 transition-colors">
+                            <i data-lucide="server" class="w-5 h-5 text-orange-500"></i>
+                        </div>
+                        <h3 class="text-sm font-semibold text-[#f4f4f5]">Deployment & Tools</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2 py-1 rounded-md bg-[#09090b]/80 text-xs text-[#a1a1aa]">FastAPI</span>
+                        <span class="px-2 py-1 rounded-md bg-[#09090b]/80 text-xs text-[#a1a1aa]">REST APIs</span>
+                        <span class="px-2 py-1 rounded-md bg-[#09090b]/80 text-xs text-[#a1a1aa]">Docker</span>
+                        <span class="px-2 py-1 rounded-md bg-[#09090b]/80 text-xs text-[#a1a1aa]">Git</span>
+                        <span class="px-2 py-1 rounded-md bg-[#09090b]/80 text-xs text-[#a1a1aa]">Linux</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section id="projects" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-[2px] bg-orange-500 glow-line"></div>
+                    <span class="text-xs font-medium text-orange-400 uppercase tracking-widest">Projects</span>
+                </div>
+                <h2 class="text-3xl font-semibold tracking-tight mb-6">Featured Work</h2>
+                <p class="text-base text-[#71717a] max-w-2xl mb-12">Production-ready AI systems.</p>
+            </div>
+
+            <!-- Sustainalyze -->
+            <div class="reveal reveal-delay-1 project-card relative rounded-2xl overflow-hidden border border-[#27272a] mb-8 group" style="aspect-ratio: 21/9;">
+                <img src="SAZ.png" alt="Sustainalyze" class="project-image absolute inset-0 w-full h-full object-cover opacity-60 transition-all duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/80 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-6 md:p-10">
+                    <div class="project-title-wrap transition-all duration-500 mb-3">
+                        <span class="px-2 py-0.5 rounded-md bg-orange-500/10 border border-orange-500/20 text-[10px] font-medium text-orange-400 uppercase tracking-wider">Graduation Project</span>
+                        <h3 class="text-2xl md:text-3xl font-semibold tracking-tight text-[#f4f4f5] mt-2">Sustainalyze</h3>
+                        <p class="text-sm text-[#a1a1aa] mt-1">ESG Compliance Auditor</p>
+                    </div>
+                    <p class="project-desc text-sm text-[#a1a1aa] leading-relaxed max-w-xl opacity-0 translate-y-4 transition-all duration-500 delay-100 mb-4">
+                        AI-powered ESG auditor using Hybrid CAG+RAG architecture to check sustainability reports against GRI standards, cutting LLM API calls significantly while maintaining high accuracy.
+                    </p>
+                    <div class="project-tags flex flex-wrap gap-2 opacity-0 translate-y-4 transition-all duration-500 delay-200 mb-3">
+                        <span class="px-2 py-1 rounded-md bg-white/5 text-xs text-[#a1a1aa]">Python</span>
+                        <span class="px-2 py-1 rounded-md bg-white/5 text-xs text-[#a1a1aa]">LangGraph</span>
+                        <span class="px-2 py-1 rounded-md bg-white/5 text-xs text-[#a1a1aa]">LangChain</span>
+                        <span class="px-2 py-1 rounded-md bg-white/5 text-xs text-[#a1a1aa]">FastAPI</span>
+                        <span class="px-2 py-1 rounded-md bg-white/5 text-xs text-[#a1a1aa]">FAISS</span>
+                        <span class="px-2 py-1 rounded-md bg-white/5 text-xs text-[#a1a1aa]">Groq</span>
+                    </div>
+                    <div class="project-links flex items-center gap-3 opacity-0 translate-y-4 transition-all duration-500 delay-300">
+                        <a href="https://www.linkedin.com/posts/mohamed-minyar_artificialintelligence-machinelearning-esg-activity-7463940233945022464-QrKg" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#0a66c2]/10 border border-[#0a66c2]/20 text-xs font-medium text-[#5eb4f6] hover:bg-[#0a66c2]/20 hover:border-[#0a66c2]/40 transition-all"><i class="fab fa-linkedin-in text-xs"></i> LinkedIn Post</a>
+                        <a href="https://github.com/Mohamed-minyar/Sustainalyze.git" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-[#a1a1aa] hover:bg-white/10 hover:border-orange-500/30 hover:text-orange-400 transition-all"><i class="fab fa-github text-xs"></i> Source Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- VisionSense -->
+                <div class="reveal reveal-delay-2 project-card relative rounded-2xl overflow-hidden border border-[#27272a] group" style="aspect-ratio: 4/3;">
+                    <img src="VS.png" alt="VisionSense" class="project-image absolute inset-0 w-full h-full object-cover opacity-50 transition-all duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/70 to-[#09090b]/30"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-5 md:p-7">
+                        <div class="project-title-wrap transition-all duration-500 mb-2">
+                            <span class="px-2 py-0.5 rounded-md bg-orange-500/10 border border-orange-500/20 text-[10px] font-medium text-orange-400 uppercase tracking-wider">NTI/Huawei</span>
+                            <h3 class="text-xl md:text-2xl font-semibold tracking-tight text-[#f4f4f5] mt-2">VisionSense</h3>
+                            <p class="text-xs text-[#a1a1aa] mt-1">AI Emotion & Behavior Analyzer</p>
+                        </div>
+                        <p class="project-desc text-xs text-[#a1a1aa] leading-relaxed max-w-md opacity-0 translate-y-4 transition-all duration-500 delay-100 mb-3">
+                            Analyzes emotions, body language, and gestures via DeepFace, OpenCV & MediaPipe; leverages Gemini AI for behavioral insights and actionable recommendations.
+                        </p>
+                        <div class="project-tags flex flex-wrap gap-1.5 opacity-0 translate-y-4 transition-all duration-500 delay-200 mb-3">
+                            <span class="px-1.5 py-0.5 rounded-md bg-white/5 text-[11px] text-[#a1a1aa]">DeepFace</span>
+                            <span class="px-1.5 py-0.5 rounded-md bg-white/5 text-[11px] text-[#a1a1aa]">OpenCV</span>
+                            <span class="px-1.5 py-0.5 rounded-md bg-white/5 text-[11px] text-[#a1a1aa]">MediaPipe</span>
+                            <span class="px-1.5 py-0.5 rounded-md bg-white/5 text-[11px] text-[#a1a1aa]">Gemini AI</span>
+                            <span class="px-1.5 py-0.5 rounded-md bg-white/5 text-[11px] text-[#a1a1aa]">PyTorch</span>
+                        </div>
+                        <div class="project-links flex items-center gap-3 opacity-0 translate-y-4 transition-all duration-500 delay-300">
+                            <a href="https://www.linkedin.com/posts/mohamed-minyar_ai-artificialintelligence-machinelearning-activity-7298026477286035456-REWf" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#0a66c2]/10 border border-[#0a66c2]/20 text-xs font-medium text-[#5eb4f6] hover:bg-[#0a66c2]/20 hover:border-[#0a66c2]/40 transition-all"><i class="fab fa-linkedin-in text-xs"></i> LinkedIn Post</a>
+                            <a href="https://github.com/AbdelrahmanTamer11/Vision-Sense" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-[#a1a1aa] hover:bg-white/10 hover:border-orange-500/30 hover:text-orange-400 transition-all"><i class="fab fa-github text-xs"></i> Source Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UR Assistant -->
+                <div class="reveal reveal-delay-3 project-card relative rounded-2xl overflow-hidden border border-[#27272a] group" style="aspect-ratio: 4/3;">
+                    <img src="ur.png" alt="UR Assistant" class="project-image absolute inset-0 w-full h-full object-cover opacity-50 transition-all duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/70 to-[#09090b]/30"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-5 md:p-7">
+                        <div class="project-title-wrap transition-all duration-500 mb-2">
+                            <span class="px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] font-medium text-[#a1a1aa] uppercase tracking-wider">Personal Project</span>
+                            <h3 class="text-xl md:text-2xl font-semibold tracking-tight text-[#f4f4f5] mt-2">UR Assistant</h3>
+                            <p class="text-xs text-[#a1a1aa] mt-1">Multi-Document RAG System</p>
+                        </div>
+                        <p class="project-desc text-xs text-[#a1a1aa] leading-relaxed max-w-md opacity-0 translate-y-4 transition-all duration-500 delay-100 mb-3">
+                            Production-ready RAG assistant answering questions across PDF, DOCX, TXT & Markdown with intelligent chunking, embedding-based retrieval, and a scalable FastAPI backend.
+                        </p>
+                        <div class="project-tags flex flex-wrap gap-1.5 opacity-0 translate-y-4 transition-all duration-500 delay-200 mb-3">
+                            <span class="px-1.5 py-0.5 rounded-md bg-white/5 text-[11px] text-[#a1a1aa]">Python</span>
+                            <span class="px-1.5 py-0.5 rounded-md bg-white/5 text-[11px] text-[#a1a1aa]">LangChain</span>
+                            <span class="px-1.5 py-0.5 rounded-md bg-white/5 text-[11px] text-[#a1a1aa]">LangGraph</span>
+                            <span class="px-1.5 py-0.5 rounded-md bg-white/5 text-[11px] text-[#a1a1aa]">FAISS</span>
+                            <span class="px-1.5 py-0.5 rounded-md bg-white/5 text-[11px] text-[#a1a1aa]">FastAPI</span>
+                        </div>
+                        <div class="project-links flex items-center gap-3 opacity-0 translate-y-4 transition-all duration-500 delay-300">
+                            <a href="#" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#0a66c2]/10 border border-[#0a66c2]/20 text-xs font-medium text-[#5eb4f6] hover:bg-[#0a66c2]/20 hover:border-[#0a66c2]/40 transition-all"><i class="fab fa-linkedin-in text-xs"></i> LinkedIn Post</a>
+                            <a href="https://github.com/Mohamed-minyar/Ur-Assistant" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-[#a1a1aa] hover:bg-white/10 hover:border-orange-500/30 hover:text-orange-400 transition-all"><i class="fab fa-github text-xs"></i> Source Code</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nutrition Assistant -->
+            <div class="reveal reveal-delay-4 mt-6 project-card relative rounded-2xl overflow-hidden border border-[#27272a] group" style="aspect-ratio: 21/7;">
+                <img src="dd.png" alt="AI Nutrition Assistant" class="project-image absolute inset-0 w-full h-full object-cover opacity-40 transition-all duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/80 to-[#09090b]/40"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-5 md:p-8">
+                    <div class="project-title-wrap transition-all duration-500 mb-2">
+                        <span class="px-2 py-0.5 rounded-md bg-orange-500/10 border border-orange-500/20 text-[10px] font-medium text-orange-400 uppercase tracking-wider">ITIDA</span>
+                        <h3 class="text-xl md:text-2xl font-semibold tracking-tight text-[#f4f4f5] mt-2">AI Nutrition Assistant</h3>
+                    </div>
+                    <p class="project-desc text-xs text-[#a1a1aa] leading-relaxed max-w-lg opacity-0 translate-y-4 transition-all duration-500 delay-100 mb-3">
+                        RAG-based semantic retrieval delivering personalized, context-aware dietary recommendations.
+                    </p>
+                    <div class="project-tags flex flex-wrap gap-1.5 opacity-0 translate-y-4 transition-all duration-500 delay-200 mb-3">
+                        <span class="px-1.5 py-0.5 rounded-md bg-white/5 text-[11px] text-[#a1a1aa]">Python</span>
+                        <span class="px-1.5 py-0.5 rounded-md bg-white/5 text-[11px] text-[#a1a1aa]">RAG</span>
+                        <span class="px-1.5 py-0.5 rounded-md bg-white/5 text-[11px] text-[#a1a1aa]">Semantic Search</span>
+                    </div>
+                    <div class="project-links flex items-center gap-3 opacity-0 translate-y-4 transition-all duration-500 delay-300">
+                        <a href="https://www.linkedin.com/posts/mohamed-minyar_nti-graduationproject-ai-activity-7373111840333135872-ZA5L" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#0a66c2]/10 border border-[#0a66c2]/20 text-xs font-medium text-[#5eb4f6] hover:bg-[#0a66c2]/20 hover:border-[#0a66c2]/40 transition-all"><i class="fab fa-linkedin-in text-xs"></i> LinkedIn Post</a>
+                        <a href="https://github.com/Abdelrahman-Yousry-Kamal/coaching_bot/tree/main" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-[#a1a1aa] hover:bg-white/10 hover:border-orange-500/30 hover:text-orange-400 transition-all"><i class="fab fa-github text-xs"></i> Source Code</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CERTIFICATIONS ========== -->
+    <section id="certifications" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-[2px] bg-orange-500 glow-line"></div>
+                    <span class="text-xs font-medium text-orange-400 uppercase tracking-widest">Certifications</span>
+                </div>
+                <h2 class="text-3xl font-semibold tracking-tight mb-6">Certifications & Training</h2>
+                <p class="text-base text-[#71717a] max-w-2xl mb-12">
+                    390+ hours of specialized training in Generative AI, NLP, Machine Learning, and LLM engineering from leading institutions. Click any card to view the certificate.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                <a href="https://drive.google.com/file/d/1sTEodUsc-2IZpgHG8i1UoP0x4ZzujLLq/view?usp=sharing" target="_blank" class="reveal reveal-delay-1 cert-card p-5 rounded-xl bg-[#18181b]/50 border border-[#27272a] transition-all duration-300 flex items-start gap-4 group cursor-pointer">
+                    <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-orange-500/20 transition-colors">
+                        <i data-lucide="award" class="w-5 h-5 text-orange-500"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-[#f4f4f5] group-hover:text-orange-400 transition-colors">Generative AI Training</div>
+                        <div class="text-xs text-[#a1a1aa] mt-1">135 Hours — Information Technology Institute (ITI)</div>
+                        <div class="text-[10px] text-orange-500/60 mt-2 flex items-center gap-1"><i data-lucide="external-link" class="w-3 h-3"></i> View certificate</div>
+                    </div>
+                </a>
+
+                <a href="https://drive.google.com/file/d/1nQZR9MNmvdw2S12JpZYE1fyOaoWcsLlx/view?usp=sharing" target="_blank" class="reveal reveal-delay-2 cert-card p-5 rounded-xl bg-[#18181b]/50 border border-[#27272a] transition-all duration-300 flex items-start gap-4 group cursor-pointer">
+                    <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-orange-500/20 transition-colors">
+                        <i data-lucide="award" class="w-5 h-5 text-orange-500"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-[#f4f4f5] group-hover:text-orange-400 transition-colors">NLP Summer Training</div>
+                        <div class="text-xs text-[#a1a1aa] mt-1">120 Hours — National Telecommunication Institute (NTI)</div>
+                        <div class="text-[10px] text-orange-500/60 mt-2 flex items-center gap-1"><i data-lucide="external-link" class="w-3 h-3"></i> View certificate</div>
+                    </div>
+                </a>
+
+                <a href="https://drive.google.com/file/d/1erjMHu01mTr8W6I3SFrMDr-9jWLso8lu/view?usp=sharing" target="_blank" class="reveal reveal-delay-3 cert-card p-5 rounded-xl bg-[#18181b]/50 border border-[#27272a] transition-all duration-300 flex items-start gap-4 group cursor-pointer">
+                    <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-orange-500/20 transition-colors">
+                        <i data-lucide="award" class="w-5 h-5 text-orange-500"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-[#f4f4f5] group-hover:text-orange-400 transition-colors">HCIA Ai</div>
+                        <div class="text-xs text-[#a1a1aa] mt-1">80 Hours — Huawei ICT Academy</div>
+                        <div class="text-[10px] text-orange-500/60 mt-2 flex items-center gap-1"><i data-lucide="external-link" class="w-3 h-3"></i> View certificate</div>
+                    </div>
+                </a>
+
+                <a href="https://drive.google.com/file/d/1PYLehaIsdvMbtWKY_FMtxP21fJzHrrh_/view?usp=sharing" target="_blank" class="reveal reveal-delay-4 cert-card p-5 rounded-xl bg-[#18181b]/50 border border-[#27272a] transition-all duration-300 flex items-start gap-4 group cursor-pointer">
+                    <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-orange-500/20 transition-colors">
+                        <i data-lucide="award" class="w-5 h-5 text-orange-500"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-[#f4f4f5] group-hover:text-orange-400 transition-colors">Machine Learning</div>
+                        <div class="text-xs text-[#a1a1aa] mt-1">72 Hours — Digital Egypt Youth</div>
+                        <div class="text-[10px] text-orange-500/60 mt-2 flex items-center gap-1"><i data-lucide="external-link" class="w-3 h-3"></i> View certificate</div>
+                    </div>
+                </a>
+
+                <a href="https://drive.google.com/file/d/1JVpwK0x80999dJfJCbILWfICG7gjScr3/view?usp=sharing" target="_blank" class="reveal reveal-delay-5 cert-card p-5 rounded-xl bg-[#18181b]/50 border border-[#27272a] transition-all duration-300 flex items-start gap-4 group cursor-pointer">
+                    <div class="w-10 h-10 rounded-lg bg-orange-500/20 border border-orange-500/40 flex items-center justify-center flex-shrink-0 group-hover:bg-orange-500/30 transition-colors">
+                        <i data-lucide="badge-check" class="w-5 h-5 text-orange-400"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-[#f4f4f5] group-hover:text-orange-400 transition-colors">Oracle Certified Generative AI Professional</div>
+                        <div class="text-xs text-[#a1a1aa] mt-1">Oracle International Certificate</div>
+                        <div class="text-[10px] text-orange-500/80 mt-2 flex items-center gap-1 font-medium"><i data-lucide="external-link" class="w-3 h-3"></i> View certificate</div>
+                    </div>
+                </a>
+                <a href="https://drive.google.com/file/d/1pUROV10IZMSxP0AruPGIws9LvgbGrZyG/view?usp=sharing" target="_blank" class="reveal reveal-delay-4 cert-card p-5 rounded-xl bg-[#18181b]/50 border border-[#27272a] transition-all duration-300 flex items-start gap-4 group cursor-pointer">
+                    <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-orange-500/20 transition-colors">
+                        <i data-lucide="badge-check" class="w-5 h-5 text-orange-500"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-[#f4f4f5] group-hover:text-orange-400 transition-colors">Generative AI Engineer Professional Certificate</div>
+                        <div class="text-xs text-[#a1a1aa] mt-1">IBM — Coursera</div>
+                        <div class="text-[10px] text-orange-500/60 mt-2 flex items-center gap-1"><i data-lucide="external-link" class="w-3 h-3"></i> View certificate</div>
+                    </div>
+                </a>
+                <a href="https://drive.google.com/file/d/1glznjzYxjuUzvoQ8Z4O1-V_TKznurYUz/view?usp=sharing" target="_blank" class="reveal reveal-delay-5 cert-card p-5 rounded-xl bg-[#18181b]/50 border border-[#27272a] transition-all duration-300 flex items-start gap-4 group cursor-pointer">
+                    <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-orange-500/20 transition-colors">
+                        <i data-lucide="briefcase" class="w-5 h-5 text-orange-500"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-semibold text-[#f4f4f5] group-hover:text-orange-400 transition-colors">IT Support Internship</div>
+                        <div class="text-xs text-[#a1a1aa] mt-1">1 Month — Xceed</div>
+                        <div class="text-[10px] text-orange-500/60 mt-2 flex items-center gap-1"><i data-lucide="external-link" class="w-3 h-3"></i> View certificate</div>
+                    </div>
+                </a>
+                
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="reveal">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-8 h-[2px] bg-orange-500 glow-line"></div>
+                    <span class="text-xs font-medium text-orange-400 uppercase tracking-widest">Contact</span>
+                </div>
+                <h2 class="text-3xl font-semibold tracking-tight mb-6">Let's Connect</h2>
+                <p class="text-base text-[#71717a] max-w-2xl mb-12">Interested in collaborating on LLM applications, RAG systems, or Agentic AI? Reach out anytime.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                <a href="mailto:Mhmedee749@gmail.com" class="reveal reveal-delay-1 flex items-center gap-4 p-5 rounded-xl bg-[#18181b]/50 border border-[#27272a] hover:border-orange-500/30 transition-all duration-300 group">
+                    <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center group-hover:bg-orange-500/20 transition-colors"><i data-lucide="mail" class="w-5 h-5 text-orange-500"></i></div>
+                    <div><div class="text-sm font-semibold text-[#f4f4f5] group-hover:text-orange-400 transition-colors">Email</div><div class="text-xs text-[#a1a1aa]">Mhmedee749@gmail.com</div></div>
+                </a>
+
+                <a href="tel:+201094061970" class="reveal reveal-delay-2 flex items-center gap-4 p-5 rounded-xl bg-[#18181b]/50 border border-[#27272a] hover:border-orange-500/30 transition-all duration-300 group">
+                    <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center group-hover:bg-orange-500/20 transition-colors"><i data-lucide="phone" class="w-5 h-5 text-orange-500"></i></div>
+                    <div><div class="text-sm font-semibold text-[#f4f4f5] group-hover:text-orange-400 transition-colors">Phone</div><div class="text-xs text-[#a1a1aa]">+20 109 406 1970</div></div>
+                </a>
+
+                <a href="https://linkedin.com/in/mohamed-minyar" target="_blank" class="reveal reveal-delay-3 flex items-center gap-4 p-5 rounded-xl bg-[#18181b]/50 border border-[#27272a] hover:border-orange-500/30 transition-all duration-300 group">
+                    <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center group-hover:bg-orange-500/20 transition-colors"><i class="fab fa-linkedin-in text-orange-500 text-lg"></i></div>
+                    <div><div class="text-sm font-semibold text-[#f4f4f5] group-hover:text-orange-400 transition-colors">LinkedIn</div><div class="text-xs text-[#a1a1aa]">Mohamed Minyar</div></div>
+                </a>
+
+                <a href="https://github.com/Mohamed-minyar" target="_blank" class="reveal reveal-delay-4 flex items-center gap-4 p-5 rounded-xl bg-[#18181b]/50 border border-[#27272a] hover:border-orange-500/30 transition-all duration-300 group">
+                    <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center group-hover:bg-orange-500/20 transition-colors"><i class="fab fa-github text-orange-500 text-lg"></i></div>
+                    <div><div class="text-sm font-semibold text-[#f4f4f5] group-hover:text-orange-400 transition-colors">GitHub</div><div class="text-xs text-[#a1a1aa]">Mohamed-minyar</div></div>
+                </a>
+
+                <div class="reveal reveal-delay-5 flex items-center gap-4 p-5 rounded-xl bg-[#18181b]/50 border border-[#27272a]">
+                    <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center"><i data-lucide="map-pin" class="w-5 h-5 text-orange-500"></i></div>
+                    <div><div class="text-sm font-semibold text-[#f4f4f5]">Location</div><div class="text-xs text-[#a1a1aa]">Giza, Egypt</div></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="border-t border-[#27272a] py-8">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="text-xs text-[#71717a]">© 2025 Mohamed Minyar. Built with passion for AI.</div>
+            <div class="flex items-center gap-4">
+                <a href="https://linkedin.com/in/mohamed-minyar" target="_blank" class="text-[#71717a] hover:text-orange-400 transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/Mohamed-minyar" target="_blank" class="text-[#71717a] hover:text-orange-400 transition-colors"><i class="fab fa-github"></i></a>
+                <a href="mailto:Mhmedee749@gmail.com" class="text-[#71717a] hover:text-orange-400 transition-colors"><i data-lucide="mail" class="w-4 h-4"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Reveal on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(r => observer.observe(r));
+
+        // Skill bar animation
+        const skillBars = document.querySelectorAll('.skill-bar');
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('filled');
+                }
+            });
+        }, { threshold: 0.3 });
+        skillBars.forEach(bar => skillObserver.observe(bar));
+
+        // Navbar active link
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            // Navbar background
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(9,9,11,0.95)';
+            } else {
+                navbar.style.background = 'rgba(9,9,11,0.8)';
+            }
+
+            // Active section
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Mobile menu
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileClose = document.getElementById('mobile-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+        });
+        mobileClose.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
